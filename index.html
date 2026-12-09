@@ -803,12 +803,11 @@
       box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14);
     }
 
-    .song-video-frame video {
+    .song-video-frame iframe {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      border: 0;
       display: block;
-      background: transparent;
     }
 
     .song-video-caption {
@@ -1294,10 +1293,13 @@
 
         <div class="song-video-card">
           <div class="song-video-frame">
-            <video id="songVideo" controls preload="metadata" playsinline>
-              <source src="video/Mi%20Lugar%20Favorito.mp4" type="video/mp4">
-              Tu navegador no puede reproducir este video.
-            </video>
+            <iframe
+              id="songVideo"
+              src="https://drive.google.com/file/d/1JDIh-8JtwlHPzrMZJI19WhhKsYibEQrx/preview"
+              title="Mi Lugar Favorito · Canción para Ary"
+              allow="autoplay; fullscreen"
+              allowfullscreen>
+            </iframe>
           </div>
 
           <div class="song-video-caption">
@@ -1309,6 +1311,7 @@
             </p>
           </div>
         </div>
+        <p class="song-video-tip">Si está sonando la música de fondo, puedes pausarla arriba para escuchar mejor la canción. ♡</p>
       </div>
     </section>
 
@@ -1425,12 +1428,11 @@
       }
     })();
 
-    // MÚSICA DE FONDO Y COORDINACIÓN CON EL VIDEO
+    // MÚSICA DE FONDO
     const music = document.getElementById("backgroundMusic");
     const musicToggle = document.getElementById("musicToggle");
     const enterGiftButton = document.getElementById("enterGift");
     const welcomeScreen = document.getElementById("welcomeScreen");
-    const songVideo = document.getElementById("songVideo");
 
     function updateMusicButton() {
       musicToggle.textContent = music.paused ? "♫ Escuchar música" : "Ⅱ Pausar música";
@@ -1457,15 +1459,6 @@
 
     music.addEventListener("play", updateMusicButton);
     music.addEventListener("pause", updateMusicButton);
-
-    if (songVideo) {
-      songVideo.addEventListener("play", () => {
-        if (!music.paused) {
-          music.pause();
-          updateMusicButton();
-        }
-      });
-    }
 
     enterGiftButton.addEventListener("click", async () => {
       window.scrollTo(0, 0);
