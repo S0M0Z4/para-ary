@@ -1,0 +1,2078 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7efff">
+  <title>Para Ary, con todo mi amor ♡</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --lilac: #b79add;
+      --purple: #79559d;
+      --deep: #49365e;
+      --pink: #e9a8c5;
+      --cream: #fffaff;
+      --soft: #f8f0ff;
+      --text: #554661;
+      --muted: #95859e;
+      --white: #ffffff;
+      --shadow: 0 18px 55px rgba(105, 72, 133, .12);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 82px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--cream);
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
+    }
+
+    body.gift-locked { overflow: hidden; }
+
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    .serif { font-family: "Playfair Display", serif; }
+    .script { font-family: "Playfair Display", serif; font-style: italic; }
+
+    /* PÉTALOS CAYENDO SUAVEMENTE */
+    .petals-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -36px;
+      border-radius: 75% 18% 72% 24%;
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: petalFall var(--fall-duration, 12s) linear var(--fall-delay, 0s) infinite;
+    }
+
+    .petal::after {
+      content: "";
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, .65), transparent 62%);
+      animation: petalSway var(--sway-duration, 3.8s) ease-in-out var(--sway-delay, 0s) infinite alternate;
+    }
+
+    @keyframes petalFall {
+      0% {
+        transform: translate3d(0, -32px, 0) rotate(var(--rot-start, -18deg));
+        opacity: 0;
+      }
+      12% {
+        opacity: var(--petal-opacity, .52);
+      }
+      88% {
+        opacity: var(--petal-opacity, .52);
+      }
+      100% {
+        transform: translate3d(var(--drift-x, 42px), calc(100vh + 60px), 0) rotate(var(--rot-end, 165deg));
+        opacity: 0;
+      }
+    }
+
+    @keyframes petalSway {
+      0% {
+        transform: translateX(-10px) rotate(-8deg) scaleX(1);
+      }
+      100% {
+        transform: translateX(12px) rotate(10deg) scaleX(.84);
+      }
+    }
+
+    .section {
+      padding: 90px 22px;
+      position: relative;
+    }
+
+    .container {
+      width: min(1050px, 100%);
+      margin: 0 auto;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin: 0 auto 42px;
+      max-width: 660px;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: .68rem;
+      font-weight: 700;
+      color: var(--purple);
+    }
+
+    h2 {
+      font-family: "Playfair Display", serif;
+      font-weight: 400;
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      line-height: 1.18;
+      margin: 13px 0;
+      color: var(--deep);
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: .95rem;
+    }
+
+    .tiny-heart { color: #d98ab3; }
+
+    /* PORTADA DE BIENVENIDA */
+    .welcome-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 15% 15%, rgba(255,255,255,.95), transparent 42%),
+        radial-gradient(ellipse at 85% 80%, rgba(234,199,255,.8), transparent 45%),
+        linear-gradient(145deg, #fbf5ff, #f2e6ff 55%, #fceaf4);
+      transition: opacity .8s ease, visibility .8s ease;
+    }
+
+    .welcome-screen.leaving {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .welcome-glow {
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.42);
+      filter: blur(5px);
+      animation: welcomeGlow 6s ease-in-out infinite alternate;
+    }
+
+    .welcome-content {
+      position: relative;
+      z-index: 2;
+      max-width: 530px;
+      text-align: center;
+      animation: welcomeAppear 1.1s both;
+    }
+
+    .welcome-flower {
+      color: #a78bc9;
+      font-size: 3.4rem;
+      line-height: 1;
+      margin-bottom: 28px;
+      animation: flowerFloat 4s ease-in-out infinite;
+    }
+
+    .welcome-eyebrow {
+      font-size: .66rem;
+      letter-spacing: 3px;
+      color: #9479ad;
+      font-weight: 700;
+    }
+
+    .welcome-title {
+      font-family: "Playfair Display", serif;
+      color: #4d3866;
+      font-size: clamp(2.5rem, 8vw, 4.8rem);
+      line-height: 1.12;
+      font-weight: 400;
+      margin: 22px 0;
+    }
+
+    .welcome-title span {
+      display: block;
+      color: #aa7dc6;
+      margin-top: 8px;
+    }
+
+    .welcome-text {
+      font-size: .96rem;
+      line-height: 1.9;
+      color: #796888;
+      max-width: 430px;
+      margin: 0 auto 17px;
+    }
+
+    .welcome-note {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      color: #a58db2;
+      font-size: .95rem;
+      margin: 22px 0 30px;
+    }
+
+    .welcome-button {
+      border: 0;
+      color: white;
+      background: linear-gradient(135deg, #aa8aca, #d59cbe);
+      border-radius: 50px;
+      padding: 16px 29px;
+      box-shadow: 0 12px 30px rgba(146, 106, 176, .23);
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .welcome-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(146, 106, 176, .3);
+    }
+
+    .welcome-button span { margin-left: 10px; }
+
+    .welcome-date {
+      margin-top: 33px;
+      color: #a493b1;
+      font-size: .65rem;
+      letter-spacing: 3px;
+    }
+
+    .welcome-heart {
+      position: absolute;
+      color: rgba(153, 119, 190, .35);
+      animation: heartDrift 7s ease-in-out infinite;
+    }
+
+    .heart-a { top: 17%; left: 12%; font-size: 2.3rem; }
+    .heart-b { right: 12%; bottom: 17%; font-size: 1.7rem; animation-delay: -2s; }
+    .heart-c { right: 17%; top: 19%; font-size: 1.3rem; animation-delay: -4s; }
+
+    @keyframes welcomeAppear {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes flowerFloat {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-8px) rotate(5deg); }
+    }
+
+    @keyframes heartDrift {
+      0%, 100% { transform: translateY(0) rotate(-8deg); }
+      50% { transform: translateY(-20px) rotate(8deg); }
+    }
+
+    @keyframes welcomeGlow {
+      from { transform: scale(.9); opacity: .5; }
+      to { transform: scale(1.15); opacity: .9; }
+    }
+
+    /* NAVEGACIÓN */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 15px max(22px, calc((100% - 1080px) / 2));
+      background: rgba(255, 250, 255, .88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(183, 154, 221, .14);
+    }
+
+    .brand {
+      font-family: "Playfair Display", serif;
+      font-size: 1.4rem;
+      color: var(--purple);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 21px;
+      font-size: .78rem;
+      color: #806d8d;
+    }
+
+    .nav-links a { transition: color .2s; }
+    .nav-links a:hover { color: var(--purple); }
+
+    .music-button {
+      border: 1px solid #e6d8f0;
+      color: var(--purple);
+      background: white;
+      border-radius: 30px;
+      padding: 9px 13px;
+      font-size: .78rem;
+      white-space: nowrap;
+    }
+
+    /* INICIO */
+    .hero {
+      min-height: 650px;
+      padding: 80px 22px 95px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 10% 15%, #f4e9ff 0, transparent 38%),
+        radial-gradient(ellipse at 90% 75%, #fce8f3 0, transparent 38%),
+        #fffaff;
+    }
+
+    .hero::before, .hero::after {
+      content: "✿";
+      position: absolute;
+      color: rgba(174, 143, 208, .17);
+      font-size: 13rem;
+      pointer-events: none;
+    }
+
+    .hero::before { top: 3%; left: -35px; transform: rotate(-20deg); }
+    .hero::after { bottom: -45px; right: -20px; transform: rotate(25deg); }
+
+    .hero-content {
+      max-width: 780px;
+      position: relative;
+      z-index: 1;
+      animation: welcomeAppear 1s ease both;
+    }
+
+    .hero-kicker {
+      color: var(--purple);
+      font-size: .7rem;
+      letter-spacing: 3px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(3.3rem, 10vw, 7rem);
+      font-weight: 400;
+      line-height: 1.02;
+      margin: 24px 0;
+      color: var(--deep);
+    }
+
+    .hero h1 em {
+      display: block;
+      color: #ae85c9;
+      font-weight: 400;
+    }
+
+    .hero-copy {
+      max-width: 530px;
+      margin: 0 auto;
+      line-height: 1.9;
+      color: #8d7c99;
+      font-size: 1rem;
+    }
+
+    .hero-date {
+      margin-top: 28px;
+      color: #a48bb8;
+      font-size: .75rem;
+      letter-spacing: 2px;
+    }
+
+    .primary-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 0;
+      margin-top: 28px;
+      padding: 14px 23px;
+      border-radius: 40px;
+      color: white;
+      background: linear-gradient(135deg, #9e7ac2, #d99cbd);
+      box-shadow: 0 10px 25px rgba(154, 113, 184, .2);
+      transition: transform .2s;
+    }
+
+    .primary-button:hover { transform: translateY(-3px); }
+
+    /* CONTADOR */
+    .counter-section {
+      padding: 60px 22px;
+      background: white;
+      text-align: center;
+    }
+
+    .counter-title {
+      font-family: "Playfair Display", serif;
+      font-size: 1.5rem;
+      color: var(--deep);
+      margin-bottom: 10px;
+    }
+
+    .counter-subtitle {
+      color: var(--muted);
+      font-size: .85rem;
+      margin-bottom: 28px;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 110px));
+      justify-content: center;
+      gap: 13px;
+    }
+
+    .counter-item {
+      padding: 19px 9px;
+      background: #faf5ff;
+      border: 1px solid #f0e4fa;
+      border-radius: 18px;
+    }
+
+    .counter-number {
+      font-family: "Playfair Display", serif;
+      font-size: 2.1rem;
+      color: var(--purple);
+      line-height: 1.2;
+    }
+
+    .counter-label {
+      margin-top: 7px;
+      color: #a091ad;
+      font-size: .65rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* CARTA: SOBRE ROMÁNTICO Y CARTA QUE SALE */
+    .letter-section {
+      background:
+        radial-gradient(ellipse at 15% 20%, rgba(236, 220, 255, .45), transparent 38%),
+        radial-gradient(ellipse at 85% 80%, rgba(252, 225, 240, .42), transparent 40%),
+        #fffaff;
+      overflow: hidden;
+    }
+
+    .letter-instructions {
+      text-align: center;
+      color: #9a89a5;
+      font-size: .85rem;
+      margin: 0 auto 28px;
+      transition: opacity .4s ease;
+    }
+
+    .letter-stage {
+      min-height: 360px;
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      perspective: 1200px;
+      transition: min-height .8s ease;
+    }
+
+    .envelope-wrap {
+      position: relative;
+      width: min(430px, 92vw);
+      height: 285px;
+      transition: transform .4s ease;
+    }
+
+    .letter-stage:not(.opened) .envelope-wrap:hover {
+      transform: translateY(-6px);
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border-radius: 12px 12px 16px 16px;
+      background: linear-gradient(180deg, #e5d2f5, #d9c0ee);
+      box-shadow: 0 24px 55px rgba(111, 75, 141, .18);
+      transition: opacity .6s ease .25s, transform .7s ease .25s;
+    }
+
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      overflow: hidden;
+      border-radius: 12px 12px 16px 16px;
+      pointer-events: none;
+      transition: opacity .6s ease .25s, transform .7s ease .25s;
+    }
+
+    .envelope-front::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #dcc4f0, #cfb1e7);
+      clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .envelope-front::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #e7d4f6, #d4b7eb);
+      clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+      filter: drop-shadow(0 -3px 8px rgba(105, 72, 133, .12));
+    }
+
+    .envelope-flap {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      transform-origin: top center;
+      border-radius: 12px 12px 0 0;
+      background: linear-gradient(180deg, #f1e5fb, #e2cdf5);
+      clip-path: polygon(0 0, 100% 0, 50% 58%);
+      filter: drop-shadow(0 6px 10px rgba(105, 72, 133, .13));
+      pointer-events: none;
+      transition: transform .65s cubic-bezier(.4, 0, .2, 1), opacity .55s ease .35s;
+    }
+
+    .envelope-seal {
+      position: absolute;
+      z-index: 5;
+      left: 50%;
+      top: 56%;
+      transform: translate(-50%, -50%);
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #d5a3cf, #a978c4 65%, #8d5ea8);
+      color: #fff9fe;
+      font-size: 1.3rem;
+      box-shadow:
+        0 6px 18px rgba(114, 71, 145, .32),
+        inset 0 0 0 4px rgba(255, 255, 255, .18);
+      pointer-events: none;
+      transition: opacity .35s ease, transform .35s ease;
+    }
+
+    .letter-stage:not(.opened) .envelope-wrap:hover .envelope-seal {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    .envelope-label {
+      position: absolute;
+      z-index: 6;
+      bottom: 20px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      color: #6f5288;
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: 2.6px;
+      pointer-events: none;
+      transition: opacity .45s ease .2s;
+    }
+
+    .envelope-click {
+      position: absolute;
+      z-index: 10;
+      inset: 0;
+      width: 100%;
+      border: 0;
+      border-radius: 16px;
+      background: transparent;
+    }
+
+    .letter-paper {
+      position: absolute;
+      z-index: 2;
+      top: 16px;
+      left: 50%;
+      width: 86%;
+      height: 230px;
+      transform: translateX(-50%) translateY(0);
+      overflow: hidden;
+      padding: 24px 22px;
+      border-radius: 12px;
+      background:
+        linear-gradient(180deg, rgba(255, 253, 255, .98), rgba(255, 249, 254, .98)),
+        repeating-linear-gradient(transparent 0 29px, rgba(183, 154, 221, .16) 29px 30px);
+      box-shadow: 0 8px 20px rgba(99, 66, 122, .12);
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        opacity .45s ease,
+        top .85s cubic-bezier(.22, 1, .36, 1),
+        width .8s cubic-bezier(.22, 1, .36, 1),
+        padding .7s ease,
+        box-shadow .7s ease;
+    }
+
+    .letter-paper h3 {
+      font: 400 1.55rem "Playfair Display", serif;
+      color: var(--deep);
+      margin: 0 0 12px;
+    }
+
+    .letter-full {
+      color: #665373;
+      font-size: .95rem;
+      line-height: 1.98;
+      text-align: left;
+    }
+
+    .letter-full p { margin: 0 0 16px; }
+
+    .letter-signature {
+      font-family: "Playfair Display", serif;
+      font-size: 1.25rem;
+      color: #9b72b8;
+      text-align: right;
+      font-style: italic;
+      margin-top: 26px;
+    }
+
+    .letter-close-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+      border: 1px solid #e8d8f4;
+      background: #faf4ff;
+      color: var(--purple);
+      border-radius: 30px;
+      padding: 10px 20px;
+      font-size: .78rem;
+      transition: background .2s, transform .2s;
+    }
+
+    .letter-close-btn:hover {
+      background: #f1e3fc;
+      transform: translateY(-2px);
+    }
+
+    .letter-stage.opened {
+      min-height: auto;
+      align-items: flex-start;
+    }
+
+    .letter-stage.opened .envelope-wrap {
+      width: min(640px, 94vw);
+      height: auto;
+    }
+
+    .letter-stage.opened .envelope-flap {
+      transform: rotateX(180deg);
+      opacity: 0;
+      z-index: 1;
+    }
+
+    .letter-stage.opened .envelope-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(.5);
+    }
+
+    .letter-stage.opened .envelope-back,
+    .letter-stage.opened .envelope-front,
+    .letter-stage.opened .envelope-label {
+      opacity: 0;
+      transform: translateY(45px) scale(.92);
+    }
+
+    .letter-stage.opened .envelope-click {
+      display: none;
+    }
+
+    .letter-stage.opened .letter-paper {
+      position: relative;
+      z-index: 20;
+      top: 0;
+      left: auto;
+      transform: none;
+      width: 100%;
+      height: auto;
+      opacity: 1;
+      pointer-events: auto;
+      overflow: visible;
+      padding: clamp(28px, 5vw, 54px);
+      border-radius: 20px;
+      border: 1px solid #eedff8;
+      box-shadow:
+        0 24px 70px rgba(105, 72, 133, .16),
+        inset 0 0 0 8px rgba(248, 240, 255, .75);
+      animation: letterReveal .85s cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    .letter-stage.opened .letter-paper h3 {
+      font-size: clamp(1.75rem, 5vw, 2.35rem);
+      margin-bottom: 26px;
+    }
+
+    .letter-stage.opened .letter-paper::before {
+      content: "♡  PARA TI, MI AMOR  ♡";
+      display: block;
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: #b28bcf;
+      margin-bottom: 16px;
+    }
+
+    .letter-stage.opened .letter-paper::after {
+      content: "✿";
+      position: absolute;
+      top: 20px;
+      right: 26px;
+      font-size: 1.5rem;
+      color: rgba(183, 154, 221, .35);
+    }
+
+    @keyframes letterReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(36px) scale(.94);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .letter-close-hint {
+      display: none;
+      text-align: center;
+      color: #aa96b7;
+      font-size: .78rem;
+      margin-top: 22px;
+    }
+
+    .letter-stage.opened + .letter-close-hint { display: block; }
+
+    /* RECUERDOS */
+    .memories-section {
+      background: linear-gradient(180deg, #fffaff, #f8f1ff);
+    }
+
+    .memory-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 35px;
+      background: white;
+      padding: 17px;
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      max-width: 820px;
+      margin: auto;
+    }
+
+    .memory-photo-wrap {
+      position: relative;
+      touch-action: pan-y;
+    }
+
+    .memory-photo {
+      height: 370px;
+      overflow: hidden;
+      border-radius: 19px;
+      background: linear-gradient(135deg, #e7d8f5, #f7dce9);
+      position: relative;
+    }
+
+    .memory-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(255, 255, 255, .75);
+      border-radius: 50%;
+      background: rgba(255, 250, 255, .82);
+      backdrop-filter: blur(6px);
+      color: var(--purple);
+      font-size: 1.4rem;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 14px rgba(73, 54, 94, .18);
+      transition: background .2s, color .2s, transform .2s;
+    }
+
+    .photo-arrow:hover {
+      background: var(--purple);
+      color: white;
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .photo-arrow.prev { left: 12px; }
+    .photo-arrow.next { right: 12px; }
+
+    .memory-placeholder {
+      height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 30px;
+      text-align: center;
+      color: #9477ad;
+      line-height: 1.8;
+    }
+
+    .memory-placeholder span {
+      display: block;
+      font-size: 3rem;
+      margin-bottom: 12px;
+    }
+
+    .memory-copy { padding: 20px 25px 20px 5px; }
+
+    .memory-number {
+      color: #b08acb;
+      letter-spacing: 2px;
+      font-size: .68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .memory-copy h3 {
+      font: 400 2rem/1.25 "Playfair Display", serif;
+      color: var(--deep);
+      margin: 14px 0;
+    }
+
+    .memory-copy p {
+      color: #8e7d9a;
+      line-height: 1.9;
+      font-size: .91rem;
+    }
+
+    .memory-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .memory-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      flex: 1;
+      min-width: 160px;
+    }
+
+    .memory-dot {
+      width: 6px;
+      height: 6px;
+      border: 0;
+      border-radius: 10px;
+      padding: 0;
+      background: #ddcce9;
+      transition: width .2s, background .2s;
+    }
+
+    .memory-dot.active {
+      width: 18px;
+      background: #a787c4;
+    }
+
+    .photo-tip {
+      margin-top: 23px;
+      text-align: center;
+      color: #a092ad;
+      font-size: .76rem;
+    }
+
+    /* RAZONES */
+    .reasons-section {
+      background: linear-gradient(180deg, #f8f1ff, #fff8fc);
+    }
+
+    .reason-filter {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+      margin-bottom: 27px;
+    }
+
+    .filter-button {
+      border: 1px solid #e7d9f2;
+      border-radius: 30px;
+      padding: 10px 16px;
+      background: white;
+      color: #8a749c;
+      font-size: .77rem;
+      transition: .2s;
+    }
+
+    .filter-button.active,
+    .filter-button:hover {
+      background: #9f7dbd;
+      border-color: #9f7dbd;
+      color: white;
+    }
+
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .reason-card {
+      min-height: 115px;
+      border: 1px solid #efe3f7;
+      border-radius: 17px;
+      padding: 19px 15px;
+      text-align: left;
+      background: rgba(255,255,255,.85);
+      color: #766280;
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+    }
+
+    .reason-card:hover {
+      transform: translateY(-4px);
+      border-color: #d9c2eb;
+      box-shadow: 0 10px 22px rgba(105, 72, 133, .08);
+    }
+
+    .reason-card .reason-number {
+      display: block;
+      font-size: .67rem;
+      letter-spacing: 1px;
+      color: #b18aca;
+      margin-bottom: 10px;
+    }
+
+    .reason-card .reason-text {
+      font-family: "Playfair Display", serif;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .reason-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(55, 37, 68, .48);
+      backdrop-filter: blur(7px);
+      place-items: center;
+      padding: 22px;
+    }
+
+    .reason-modal.show { display: grid; }
+
+    .reason-modal-card {
+      position: relative;
+      max-width: 440px;
+      width: 100%;
+      border-radius: 25px;
+      padding: 45px 30px 35px;
+      text-align: center;
+      background: #fffaff;
+      box-shadow: 0 25px 80px rgba(38, 22, 52, .2);
+      animation: welcomeAppear .3s ease both;
+    }
+
+    .modal-heart {
+      font-size: 2rem;
+      color: #c08ac0;
+      margin-bottom: 15px;
+    }
+
+    .modal-number {
+      color: #b18aca;
+      font-size: .7rem;
+      letter-spacing: 2px;
+    }
+
+    .modal-reason {
+      font: 400 1.7rem/1.5 "Playfair Display", serif;
+      color: var(--deep);
+      margin: 16px 0 18px;
+    }
+
+    .modal-divider {
+      width: 42px;
+      height: 1px;
+      margin: 0 auto 18px;
+      background: linear-gradient(90deg, transparent, #d4b6e8, transparent);
+    }
+
+    .modal-extra {
+      font-size: .92rem;
+      line-height: 1.85;
+      color: #7c698a;
+      margin: 0 auto 26px;
+      max-width: 350px;
+    }
+
+    .modal-close {
+      border: 0;
+      border-radius: 30px;
+      padding: 11px 20px;
+      background: #eee2f8;
+      color: #79599a;
+    }
+
+    /* MENSAJE FINAL */
+    .final-section {
+      padding: 105px 22px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 0%, #f1e3ff, transparent 60%),
+        #fffaff;
+    }
+
+    .final-flower {
+      color: #b194cf;
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+    }
+
+    .final-section h2 { max-width: 700px; margin: 0 auto 25px; }
+
+    .final-message {
+      max-width: 600px;
+      margin: 0 auto;
+      color: #8d7a9a;
+      font-size: .98rem;
+      line-height: 2;
+    }
+
+    .final-promise {
+      margin-top: 30px;
+      font: italic 1.45rem/1.8 "Playfair Display", serif;
+      color: #a17fbc;
+    }
+
+    .final-date {
+      margin-top: 35px;
+      font-size: .7rem;
+      letter-spacing: 3px;
+      color: #ae9ab9;
+    }
+
+    footer {
+      text-align: center;
+      padding: 23px;
+      background: white;
+      color: #aa9ab4;
+      font-size: .72rem;
+    }
+
+    .floating-heart {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      color: #b48bd0;
+      animation: floatUp 1.8s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translateY(0) scale(.6) rotate(0); }
+      15% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-120px) scale(1.3) rotate(25deg); }
+    }
+
+    @media (max-width: 850px) {
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: .7rem; }
+      .reasons-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 650px) {
+      .navbar { padding: 12px 15px; }
+      .brand { font-size: 1.2rem; }
+      .nav-links { display: none; }
+      .music-button { padding: 8px 11px; }
+      .section { padding: 70px 17px; }
+      .hero { min-height: 590px; padding: 65px 20px; }
+      .hero h1 { font-size: clamp(3rem, 15vw, 5rem); }
+      .counter-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+      .counter-item { padding: 14px 4px; border-radius: 13px; }
+      .counter-number { font-size: 1.6rem; }
+      .counter-label { font-size: .55rem; letter-spacing: .4px; }
+      .memory-card { grid-template-columns: 1fr; gap: 0; padding: 12px; }
+      .memory-photo { height: 310px; }
+      .photo-arrow { width: 34px; height: 34px; font-size: 1.25rem; }
+      .photo-arrow.prev { left: 10px; }
+      .photo-arrow.next { right: 10px; }
+      .memory-copy { padding: 23px 14px 18px; }
+      .memory-copy h3 { font-size: 1.8rem; }
+      .reasons-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .reason-card { padding: 15px 12px; min-height: 110px; }
+      .reason-card .reason-text { font-size: .93rem; }
+      .letter-stage { min-height: 300px; }
+      .envelope-wrap { height: 235px; }
+      .letter-full { font-size: .89rem; line-height: 1.88; }
+      .welcome-heart.heart-a { left: 5%; top: 8%; }
+      .welcome-heart.heart-b { right: 5%; bottom: 8%; }
+      .welcome-heart.heart-c { right: 8%; top: 10%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .petals-layer { display: none; }
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="gift-locked">
+
+  <!-- PÉTALOS SUAVES EN EL FONDO -->
+  <div id="petalsLayer" class="petals-layer" aria-hidden="true"></div>
+
+  <!-- PORTADA DE BIENVENIDA -->
+  <div id="welcomeScreen" class="welcome-screen">
+    <div class="welcome-glow"></div>
+    <div class="welcome-content">
+      <div class="welcome-flower">✿</div>
+      <p class="welcome-eyebrow">PARA ALGUIEN MUY ESPECIAL</p>
+      <h1 class="welcome-title">Hola, mi amor <span class="script">Ary ♡</span></h1>
+      <p class="welcome-text">
+        Preparé algo para ti, un pequeño rincón lleno de recuerdos,
+        palabras y todo el amor que llevo en mi corazón.
+      </p>
+      <p class="welcome-note">Hecho especialmente para ti, con todo mi amor.</p>
+      <button id="enterGift" class="welcome-button" type="button">
+        Entrar, mi amor <span>♡</span>
+      </button>
+      <div class="welcome-date">DESDE EL 09 · 04 · 2025</div>
+    </div>
+    <div class="welcome-heart heart-a">♡</div>
+    <div class="welcome-heart heart-b">♥</div>
+    <div class="welcome-heart heart-c">♡</div>
+  </div>
+
+  <audio id="backgroundMusic" loop preload="auto">
+    <source src="music/Te%20amo.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- NAVEGACIÓN -->
+  <nav class="navbar">
+    <a href="#inicio" class="brand">Ary & Eric <span class="tiny-heart">♡</span></a>
+    <div class="nav-links">
+      <a href="#inicio">Inicio</a>
+      <a href="#carta">Mi carta</a>
+      <a href="#recuerdos">Recuerdos</a>
+      <a href="#razones">Razones</a>
+    </div>
+    <button id="musicToggle" class="music-button" type="button" aria-label="Pausar música">
+      ♫ Música
+    </button>
+  </nav>
+
+  <!-- INICIO -->
+  <main>
+    <section id="inicio" class="hero">
+      <div class="hero-content">
+        <p class="hero-kicker">Una historia que agradezco a Dios</p>
+        <h1>Mi lugar<br>favorito es <em>contigo.</em></h1>
+        <p class="hero-copy">
+          De todas las cosas bonitas que me han pasado,
+          conocerte y caminar a tu lado es una de las que más
+          agradezco. Esta pequeña sorpresa es para ti, Ary.
+        </p>
+        <p class="hero-date">09 DE ABRIL DE 2025 · NUESTRA HISTORIA</p>
+        <a class="primary-button" href="#carta">Hay algo que quiero decirte ♡</a>
+      </div>
+    </section>
+
+    <!-- CONTADOR -->
+    <section class="counter-section">
+      <div class="counter-title">Nuestro tiempo juntos</div>
+      <div class="counter-subtitle">Cada día a tu lado es un regalo.</div>
+      <div class="counter-grid">
+        <div class="counter-item">
+          <div id="days" class="counter-number">0</div>
+          <div class="counter-label">Días</div>
+        </div>
+        <div class="counter-item">
+          <div id="hours" class="counter-number">00</div>
+          <div class="counter-label">Horas</div>
+        </div>
+        <div class="counter-item">
+          <div id="minutes" class="counter-number">00</div>
+          <div class="counter-label">Minutos</div>
+        </div>
+        <div class="counter-item">
+          <div id="seconds" class="counter-number">00</div>
+          <div class="counter-label">Segundos</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARTA -->
+    <section id="carta" class="section letter-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Unas palabras para ti</span>
+          <h2 class="serif">Una carta desde mi corazón</h2>
+          <p>Hay cosas que quiero decirte más de una vez, y esta es una de ellas.</p>
+        </div>
+
+        <p id="letterInstruction" class="letter-instructions">
+          Toca el sobre para abrir tu carta, mi amor. ♡
+        </p>
+
+        <div id="letterStage" class="letter-stage">
+          <div class="envelope-wrap">
+            <div class="envelope">
+              <div class="envelope-back"></div>
+
+              <div class="letter-paper">
+                <h3>Para mi querida Ary</h3>
+                <div class="letter-full">
+                  <p>Hola, amor mío:</p>
+
+                  <p>
+                    Si pudiera elegir un lugar en el que quisiera quedarme
+                    un poquito más, elegiría esos momentos en los que estoy
+                    contigo, cuando podemos hablar, reírnos, compartir lo
+                    que sentimos y simplemente ser nosotros.
+                  </p>
+
+                  <p>
+                    Quiero que sepas que te aprecio muchísimo. No solamente
+                    por lo bonita que eres, sino por la persona que eres,
+                    por tu manera de ver el mundo, por tus detalles y por
+                    todo eso que te hace ser tú. Hay cosas tuyas que quizá
+                    parecen pequeñas, pero para mí tienen un valor enorme.
+                  </p>
+
+                  <p>
+                    Sé que nuestra historia no siempre ha sido sencilla.
+                    Hemos tenido dificultades, días en los que quizá no
+                    encontramos las palabras correctas y momentos en los
+                    que amar también significa aprender, escuchar y tener
+                    paciencia. Pero incluso en esos momentos, quiero seguir
+                    aprendiendo a amarte mejor.
+                  </p>
+
+                  <p>
+                    Le doy gracias a Dios por permitirnos coincidir y por
+                    darnos la oportunidad de compartir este camino. Mi deseo
+                    es que Él siga siendo el centro de nuestra relación,
+                    que nos enseñe a tratarnos con ternura, a perdonarnos
+                    de corazón y a construir algo que le dé honra.
+                  </p>
+
+                  <p>
+                    No te prometo una historia sin problemas; te prometo
+                    que quiero poner de mi parte, cuidar lo que tenemos,
+                    celebrar tus alegrías, escucharte en tus días difíciles
+                    y recordar que detrás de cada diferencia hay dos
+                    personas que merecen respeto y amor.
+                  </p>
+
+                  <p>
+                    Gracias por estar en mi vida, por los recuerdos que
+                    ya tenemos y por todos los momentos que todavía nos
+                    quedan por vivir. Gracias por ser Ary, por ser tú,
+                    y por permitirme formar parte de tu historia.
+                  </p>
+
+                  <p>
+                    Si algún día dudas de lo especial que eres para mí,
+                    vuelve a esta carta. Quiero que recuerdes que eres
+                    alguien a quien elijo valorar, cuidar y amar con
+                    intención, no solamente con palabras bonitas.
+                  </p>
+
+                  <p>
+                    Oro para que Dios nos dé sabiduría para seguir creciendo,
+                    que nos ayude a ponerlo siempre en primer lugar y que,
+                    si caminamos juntos hacia el futuro, sea de Su mano.
+                  </p>
+
+                  <p>
+                    Feliz aniversario, mi amor. Me hace feliz poder decir
+                    que compartimos esta historia y que todavía tenemos
+                    mucho por escribir.
+                  </p>
+
+                  <p class="letter-signature">
+                    Con todo mi amor,<br>
+                    tu Eric ♡
+                  </p>
+                </div>
+
+                <button id="closeLetter" class="letter-close-btn" type="button">
+                  Guardar en el sobre ♡
+                </button>
+              </div>
+
+              <div class="envelope-front"></div>
+              <div class="envelope-flap"></div>
+              <div class="envelope-seal">♡</div>
+              <div class="envelope-label">PARA ARY · CON AMOR</div>
+              <button id="openLetter" class="envelope-click" type="button" aria-label="Abrir carta"></button>
+            </div>
+          </div>
+        </div>
+        <p class="letter-close-hint">Guarda estas palabras en tu corazón, mi amor. ♡</p>
+      </div>
+    </section>
+
+    <!-- RECUERDOS POR MES -->
+    <section id="recuerdos" class="section memories-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Mes a mes a tu lado</span>
+          <h2 class="serif">Nuestros recuerdos</h2>
+          <p>
+            Desde abril de 2025 hasta hoy, cada mes contigo ha dejado
+            un pedacito de nuestra historia guardado en el corazón.
+          </p>
+        </div>
+
+        <div class="memory-card">
+          <div class="memory-photo-wrap" id="memoryPhotoWrap">
+            <div class="memory-photo" id="memoryPhoto">
+              <div class="memory-placeholder">
+                <div><span>♡</span> Aquí va nuestra foto</div>
+              </div>
+            </div>
+            <button id="previousMemory" class="photo-arrow prev" type="button" aria-label="Mes anterior">‹</button>
+            <button id="nextMemory" class="photo-arrow next" type="button" aria-label="Siguiente mes">›</button>
+          </div>
+          <div class="memory-copy">
+            <span id="memoryNumber" class="memory-number">ABRIL 2025 · 01 / 20</span>
+            <h3 id="memoryTitle">Nuestro comienzo</h3>
+            <p id="memoryDescription">
+              El mes en el que empezamos a escribir oficialmente nuestra historia juntos.
+            </p>
+            <div class="memory-controls">
+              <div id="memoryDots" class="memory-dots"></div>
+            </div>
+          </div>
+        </div>
+        <p class="photo-tip">Desliza la foto o toca las flechas · Agrega una foto por cada mes en el código.</p>
+      </div>
+    </section>
+
+    <!-- RAZONES -->
+    <section id="razones" class="section reasons-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Podría seguir escribiendo</span>
+          <h2 class="serif">128 razones por las que te amo</h2>
+          <p>
+            No porque tenga que contar el amor, sino porque hasta las cosas
+            más pequeñas de ti me recuerdan por qué eres tan especial.
+            Toca una tarjeta para descubrirla.
+          </p>
+        </div>
+
+        <div id="reasonFilters" class="reason-filter"></div>
+        <div id="reasonsGrid" class="reasons-grid"></div>
+      </div>
+    </section>
+
+    <!-- FINAL -->
+    <section class="final-section">
+      <div class="container">
+        <div class="final-flower">✿</div>
+        <span class="eyebrow">Y si volviera a empezar...</span>
+        <h2 class="serif">Volvería a agradecerle a Dios por coincidir contigo.</h2>
+        <p class="final-message">
+          Ary, gracias por ser parte de mi vida. Quiero que sigamos
+          construyendo recuerdos, aprendiendo de nuestros errores y
+          disfrutando también de las cosas sencillas. Que nunca nos falten
+          la fe, el respeto, la ternura y las ganas de crecer juntos.
+        </p>
+        <p class="final-promise">
+          Te amé ayer, te amo hoy,<br>
+          te amaré mañana y te amaré siempre. ♡
+        </p>
+        <p class="final-date">TU ERIC · CON TODO MI AMOR</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Hecho con amor para Ary ♡ · Que Dios siga guiando nuestra historia.</footer>
+
+  <!-- VENTANA PARA LAS RAZONES -->
+  <div id="reasonModal" class="reason-modal" role="dialog" aria-modal="true" aria-labelledby="modalReason">
+    <div class="reason-modal-card">
+      <div class="modal-heart">♡</div>
+      <div id="modalNumber" class="modal-number">RAZÓN 001 DE 128</div>
+      <div id="modalReason" class="modal-reason"></div>
+      <div class="modal-divider"></div>
+      <p id="modalExtra" class="modal-extra"></p>
+      <button id="closeModal" class="modal-close" type="button">Cerrar con amor</button>
+    </div>
+  </div>
+
+  <script>
+    // FORZAR INICIO DESDE ARRIBA DE LA PÁGINA
+    if ("scrollRestoration" in history) {
+      history.scrollRestoration = "manual";
+    }
+    if (window.location.hash) {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+    window.scrollTo(0, 0);
+
+    // PÉTALOS CAYENDO SUAVEMENTE EN EL FONDO
+    (function initPetals() {
+      const layer = document.getElementById("petalsLayer");
+      if (!layer) return;
+
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reducedMotion) return;
+
+      const isMobile = window.innerWidth <= 650;
+      const petalCount = isMobile ? 14 : 22;
+      const palette = [
+        "linear-gradient(145deg, #f6e4f2, #e4bce0)",
+        "linear-gradient(145deg, #ede0fb, #cfb5ec)",
+        "linear-gradient(145deg, #fce7f1, #f2bfd7)",
+        "linear-gradient(145deg, #f3e8ff, #dcc4f5)"
+      ];
+
+      for (let i = 0; i < petalCount; i++) {
+        const petal = document.createElement("span");
+        petal.className = "petal";
+
+        const width = (isMobile ? 9 : 11) + Math.random() * 8;
+        const height = width * (0.72 + Math.random() * 0.25);
+        const left = Math.random() * 100;
+        const duration = 11 + Math.random() * 9;
+        const delay = -(Math.random() * duration);
+        const swayDuration = 3.2 + Math.random() * 2.2;
+        const swayDelay = -(Math.random() * swayDuration);
+        const driftX = (Math.random() < 0.5 ? -1 : 1) * (24 + Math.random() * 48);
+        const rotStart = -35 + Math.random() * 70;
+        const rotEnd = rotStart + (Math.random() < 0.5 ? -160 : 180);
+        const opacity = 0.34 + Math.random() * 0.24;
+
+        petal.style.width = `${width.toFixed(1)}px`;
+        petal.style.height = `${height.toFixed(1)}px`;
+        petal.style.left = `${left.toFixed(2)}%`;
+        petal.style.background = palette[i % palette.length];
+        petal.style.setProperty("--fall-duration", `${duration.toFixed(2)}s`);
+        petal.style.setProperty("--fall-delay", `${delay.toFixed(2)}s`);
+        petal.style.setProperty("--sway-duration", `${swayDuration.toFixed(2)}s`);
+        petal.style.setProperty("--sway-delay", `${swayDelay.toFixed(2)}s`);
+        petal.style.setProperty("--drift-x", `${driftX.toFixed(1)}px`);
+        petal.style.setProperty("--rot-start", `${rotStart.toFixed(1)}deg`);
+        petal.style.setProperty("--rot-end", `${rotEnd.toFixed(1)}deg`);
+        petal.style.setProperty("--petal-opacity", opacity.toFixed(2));
+
+        layer.appendChild(petal);
+      }
+    })();
+
+    // MÚSICA
+    const music = document.getElementById("backgroundMusic");
+    const musicToggle = document.getElementById("musicToggle");
+    const enterGiftButton = document.getElementById("enterGift");
+    const welcomeScreen = document.getElementById("welcomeScreen");
+
+    function updateMusicButton() {
+      musicToggle.textContent = music.paused ? "♫ Escuchar música" : "Ⅱ Pausar música";
+      musicToggle.setAttribute("aria-label", music.paused ? "Reproducir música" : "Pausar música");
+    }
+
+    async function playMusic() {
+      try {
+        await music.play();
+      } catch (error) {
+        console.info("La reproducción necesita una interacción del usuario.");
+      }
+      updateMusicButton();
+    }
+
+    musicToggle.addEventListener("click", async () => {
+      if (music.paused) {
+        await playMusic();
+      } else {
+        music.pause();
+        updateMusicButton();
+      }
+    });
+
+    music.addEventListener("play", updateMusicButton);
+    music.addEventListener("pause", updateMusicButton);
+
+    enterGiftButton.addEventListener("click", async () => {
+      window.scrollTo(0, 0);
+      await playMusic();
+      welcomeScreen.classList.add("leaving");
+      document.body.classList.remove("gift-locked");
+
+      setTimeout(() => {
+        welcomeScreen.remove();
+      }, 900);
+    });
+
+    // CONTADOR DESDE EL 9 DE ABRIL DE 2025
+    const relationshipStart = new Date(2025, 3, 9, 0, 0, 0);
+
+    function updateCounter() {
+      const now = new Date();
+      let diff = Math.max(0, now.getTime() - relationshipStart.getTime());
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    // ABRIR Y CERRAR CARTA
+    const letterStage = document.getElementById("letterStage");
+    const openLetterButton = document.getElementById("openLetter");
+    const closeLetterButton = document.getElementById("closeLetter");
+    const letterInstruction = document.getElementById("letterInstruction");
+
+    openLetterButton.addEventListener("click", () => {
+      if (letterStage.classList.contains("opened")) return;
+
+      letterStage.classList.add("opened");
+      letterInstruction.textContent = "Una carta escrita para ti, con todo mi corazón. ♡";
+
+      setTimeout(() => {
+        letterStage.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 350);
+
+      createHearts(10);
+    });
+
+    closeLetterButton.addEventListener("click", () => {
+      letterStage.classList.remove("opened");
+      letterInstruction.textContent = "Toca el sobre para abrir tu carta, mi amor. ♡";
+      letterStage.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    // CARRUSEL DE RECUERDOS POR MES (ABRIL 2025 - NOVIEMBRE 2026)
+    const memories = [
+      {
+        month: "Abril 2025",
+        title: "Nuestro comienzo",
+        description: "El 9 de abril empezó oficialmente nuestra historia, y desde ese día mi vida se volvió mucho más bonita contigo.",
+        image: "",
+        alt: "Recuerdo de abril 2025"
+      },
+      {
+        month: "Mayo 2025",
+        title: "Nuestro primer mes",
+        description: "Las primeras salidas, las primeras risas de novios y la ilusión de empezar a construir recuerdos juntos.",
+        image: "",
+        alt: "Recuerdo de mayo 2025"
+      },
+      {
+        month: "Junio 2025",
+        title: "Conociéndonos más",
+        description: "Cada plática y cada detalle me confirmaban lo especial que eres y lo feliz que me hace tenerte en mi vida.",
+        image: "",
+        alt: "Recuerdo de junio 2025"
+      },
+      {
+        month: "Julio 2025",
+        title: "Risas que se quedan",
+        description: "Esos momentos sencillos que se quedaron guardados en mi memoria porque contigo todo se disfruta el doble.",
+        image: "",
+        alt: "Recuerdo de julio 2025"
+      },
+      {
+        month: "Agosto 2025",
+        title: "Momentos sencillos",
+        description: "Descubriendo que no hace falta un gran plan cuando la mejor parte del día es simplemente estar contigo.",
+        image: "",
+        alt: "Recuerdo de agosto 2025"
+      },
+      {
+        month: "Septiembre 2025",
+        title: "Caminando juntos",
+        description: "Un mes más aprendiendo a cuidarnos, escucharnos y agradecerle a Dios por permitirnos coincidir.",
+        image: "",
+        alt: "Recuerdo de septiembre 2025"
+      },
+      {
+        month: "Octubre 2025",
+        title: "Detalles que enamoran",
+        description: "Cada gesto, cada abrazo y cada sonrisa tuya hicieron que este mes fuera inolvidable para mí.",
+        image: "",
+        alt: "Recuerdo de octubre 2025"
+      },
+      {
+        month: "Noviembre 2025",
+        title: "Agradecido por ti",
+        description: "Mirando todo lo que ya habíamos vivido y sintiendo el corazón lleno de gratitud por caminar a tu lado.",
+        image: "",
+        alt: "Recuerdo de noviembre 2025"
+      },
+      {
+        month: "Diciembre 2025",
+        title: "Nuestra primera Navidad",
+        description: "Cerrando nuestro primer año juntos con momentos bonitos, cariño y muchas ganas de todo lo que venía.",
+        image: "",
+        alt: "Recuerdo de diciembre 2025"
+      },
+      {
+        month: "Enero 2026",
+        title: "Un nuevo año contigo",
+        description: "Empezar el año sabiendo que te tenía a mi lado fue una de las bendiciones más bonitas.",
+        image: "",
+        alt: "Recuerdo de enero 2026"
+      },
+      {
+        month: "Febrero 2026",
+        title: "Mes del amor",
+        description: "Celebrando lo nuestro y recordándote que te elijo no solo en fechas especiales, sino todos los días.",
+        image: "",
+        alt: "Recuerdo de febrero 2026"
+      },
+      {
+        month: "Marzo 2026",
+        title: "Creciendo juntos",
+        description: "A casi un año de haber empezado, viendo cuánto hemos aprendido y lo fuerte que se ha vuelto nuestro cariño.",
+        image: "",
+        alt: "Recuerdo de marzo 2026"
+      },
+      {
+        month: "Abril 2026",
+        title: "Nuestro primer año",
+        description: "Doce meses juntos llenos de aprendizajes, risas, oraciones y la certeza de cuánto te amo, Ary.",
+        image: "",
+        alt: "Recuerdo de abril 2026"
+      },
+      {
+        month: "Mayo 2026",
+        title: "Nuevos recuerdos",
+        description: "Iniciando nuestro segundo año juntos con la misma ilusión y con un amor todavía más consciente.",
+        image: "",
+        alt: "Recuerdo de mayo 2026"
+      },
+      {
+        month: "Junio 2026",
+        title: "Tu compañía",
+        description: "Confirmando una vez más que mi lugar favorito sigue siendo donde estés tú.",
+        image: "",
+        alt: "Recuerdo de junio 2026"
+      },
+      {
+        month: "Julio 2026",
+        title: "Días bonitos",
+        description: "Guardando cada foto, cada plática y cada instante bonito que compartimos este mes.",
+        image: "",
+        alt: "Recuerdo de julio 2026"
+      },
+      {
+        month: "Agosto 2026",
+        title: "Eligiéndonos cada día",
+        description: "Porque amar es decidir cuidar lo que tenemos, incluso en los días ocupados o cansados.",
+        image: "",
+        alt: "Recuerdo de agosto 2026"
+      },
+      {
+        month: "Septiembre 2026",
+        title: "Nuestra historia",
+        description: "Sumando páginas nuevas a una historia que cada día valoro y agradezco más.",
+        image: "",
+        alt: "Recuerdo de septiembre 2026"
+      },
+      {
+        month: "Octubre 2026",
+        title: "Más motivos para amarte",
+        description: "Siempre encuentro nuevas razones para admirarte, cuidarte y sonreír cuando pienso en ti.",
+        image: "",
+        alt: "Recuerdo de octubre 2026"
+      },
+      {
+        month: "Noviembre 2026",
+        title: "Nuestro mes más reciente",
+        description: "Un mes más juntos antes de celebrar el siguiente, listos para seguir escribiendo todo lo que Dios tiene para nosotros.",
+        image: "",
+        alt: "Recuerdo de noviembre 2026"
+      }
+    ];
+
+    let memoryIndex = 0;
+    const memoryPhoto = document.getElementById("memoryPhoto");
+    const memoryPhotoWrap = document.getElementById("memoryPhotoWrap");
+    const memoryTitle = document.getElementById("memoryTitle");
+    const memoryDescription = document.getElementById("memoryDescription");
+    const memoryNumber = document.getElementById("memoryNumber");
+    const memoryDots = document.getElementById("memoryDots");
+
+    function renderMemory() {
+      const memory = memories[memoryIndex];
+      memoryTitle.textContent = memory.title;
+      memoryDescription.textContent = memory.description;
+      memoryNumber.textContent = `${memory.month.toUpperCase()} · ${String(memoryIndex + 1).padStart(2, "0")} / ${memories.length}`;
+
+      memoryPhoto.innerHTML = "";
+
+      if (memory.image) {
+        const img = document.createElement("img");
+        img.src = memory.image;
+        img.alt = memory.alt;
+        img.loading = "lazy";
+        img.onerror = () => {
+          memoryPhoto.innerHTML = '<div class="memory-placeholder"><div><span>♡</span>No se pudo cargar esta foto. Revisa la ruta de la imagen.</div></div>';
+        };
+        memoryPhoto.appendChild(img);
+      } else {
+        memoryPhoto.innerHTML = `<div class="memory-placeholder"><div><span>♡</span>Agrega aquí nuestra foto de:<br><strong>${memory.month}</strong></div></div>`;
+      }
+
+      memoryDots.innerHTML = "";
+      memories.forEach((item, index) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "memory-dot" + (index === memoryIndex ? " active" : "");
+        dot.setAttribute("aria-label", `Ver recuerdo de ${item.month}`);
+        dot.title = item.month;
+        dot.addEventListener("click", () => {
+          memoryIndex = index;
+          renderMemory();
+        });
+        memoryDots.appendChild(dot);
+      });
+    }
+
+    document.getElementById("previousMemory").addEventListener("click", () => {
+      memoryIndex = (memoryIndex - 1 + memories.length) % memories.length;
+      renderMemory();
+    });
+
+    document.getElementById("nextMemory").addEventListener("click", () => {
+      memoryIndex = (memoryIndex + 1) % memories.length;
+      renderMemory();
+    });
+
+    // DESLIZAR FOTOS CON EL DEDO (SWIPE EN TELÉFONO)
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    memoryPhotoWrap.addEventListener("touchstart", event => {
+      touchStartX = event.changedTouches[0].screenX;
+      touchStartY = event.changedTouches[0].screenY;
+    }, { passive: true });
+
+    memoryPhotoWrap.addEventListener("touchend", event => {
+      const diffX = event.changedTouches[0].screenX - touchStartX;
+      const diffY = event.changedTouches[0].screenY - touchStartY;
+
+      if (Math.abs(diffX) > 40 && Math.abs(diffX) > Math.abs(diffY)) {
+        if (diffX < 0) {
+          memoryIndex = (memoryIndex + 1) % memories.length;
+        } else {
+          memoryIndex = (memoryIndex - 1 + memories.length) % memories.length;
+        }
+        renderMemory();
+      }
+    }, { passive: true });
+
+    renderMemory();
+
+    // RAZONES CON TEXTO EXTRA
+    const reasonGroups = {
+      "Tu esencia": [
+        { text: "Por la persona que eres.", note: "No necesitas cambiar nada para ser especial; tu forma natural de ser ya es mi favorita." },
+        { text: "Por tu corazón tan bonito.", note: "Se nota en cómo tratas a los demás y en el cariño sincero que entregas." },
+        { text: "Por tu forma de ver la vida.", note: "Me encanta escucharte y descubrir detalles que yo a veces paso por alto." },
+        { text: "Por tu sensibilidad.", note: "Sentir las cosas con tanta profundidad te hace aún más humana y valiosa." },
+        { text: "Por tu manera de pensar.", note: "Admiro cómo analizas las cosas y siempre tienes una perspectiva que me hace reflexionar." },
+        { text: "Por tus valores.", note: "Me da mucha paz saber que caminamos con principios firmes y bonitos." },
+        { text: "Por tu sinceridad.", note: "Valoro muchísimo poder confiar en tus palabras y saber que hablas desde el corazón." },
+        { text: "Por tu nobleza.", note: "Tienes una bondad genuina que ilumina a quienes te rodean." },
+        { text: "Por tu autenticidad.", note: "Me enamora que seas tú misma, sin filtros ni poses." },
+        { text: "Por lo especial que eres sin intentarlo.", note: "A veces haces cosas sencillas que, sin darte cuenta, me alegran todo el día." },
+        { text: "Por tu manera de expresarte.", note: "Me encanta cómo cuentas tus historias y le pones emoción a cada detalle." },
+        { text: "Por la paz que puedes transmitir.", note: "Estar contigo tiene esa magia de hacer que el ruido del día se calme un poco." },
+        { text: "Por tu fortaleza.", note: "Incluso en los días pesados, sigues adelante con un valor que admiro mucho." },
+        { text: "Por tu valentía.", note: "No te rindes fácil y enfrentas lo que viene con la frente en alto." },
+        { text: "Por tus ganas de aprender.", note: "Siempre buscas crecer y mejorar, y eso me inspira a hacer lo mismo." },
+        { text: "Por tu manera de cuidar los detalles.", note: "Pones cariño en las cosas pequeñas, y eso hace que todo contigo se sienta único." }
+      ],
+      "Tus detalles": [
+        { text: "Por tu sonrisa.", note: "Es una de las cosas más bonitas que puedo ver en cualquier momento del día." },
+        { text: "Por tu mirada.", note: "Hay veces en las que tus ojos dicen cosas tan lindas que no hacen falta palabras." },
+        { text: "Por tu risa.", note: "Escucharte reír de verdad es uno de mis sonidos favoritos en el mundo." },
+        { text: "Por tu voz.", note: "Me tranquiliza, me acompaña y siempre me da gusto escucharla." },
+        { text: "Por tus ocurrencias.", note: "Tienes una forma única de sacarme una sonrisa cuando menos me lo espero." },
+        { text: "Por tus gestos.", note: "Esos pequeños movimientos tuyos que ya reconozco y que me parecen adorables." },
+        { text: "Por tu manera de hablar.", note: "Podría pasar horas escuchándote hablar de cualquier tema sin aburrirme." },
+        { text: "Por tus mensajes.", note: "Ver tu nombre en la pantalla siempre le da un giro bonito a mi día." },
+        { text: "Por tus buenos días.", note: "Empezar la mañana sabiendo de ti hace que todo se sienta mejor." },
+        { text: "Por tus buenas noches.", note: "Es la mejor forma de cerrar el día, sabiendo que estamos ahí el uno para el otro." },
+        { text: "Por tus abrazos.", note: "En tus brazos siento calma, cariño y ganas de quedarme un ratito más." },
+        { text: "Por tus muestras de cariño.", note: "Cada detalle tuyo, por pequeño que parezca, lo guardo con mucho amor." },
+        { text: "Por tus pequeñas sorpresas.", note: "Me encanta cuando me sorprendes y me recuerdas lo mucho que piensas en mí." },
+        { text: "Por cómo dices mi nombre.", note: "Dicho por ti, hasta mi propio nombre suena más bonito." },
+        { text: "Por los detalles que recuerdas.", note: "Que prestes atención a lo que te cuento me hace sentir muy querido." },
+        { text: "Por tu manera de hacerme sonreír.", note: "Incluso en días cansados, tienes el don de levantarme el ánimo." }
+      ],
+      "Lo que siento": [
+        { text: "Porque contigo puedo ser yo.", note: "No tengo que fingir nada; contigo me siento libre y aceptado." },
+        { text: "Porque me inspiras a mejorar.", note: "Querer ser una mejor versión de mí también nace del amor que te tengo." },
+        { text: "Porque me haces sentir acompañado.", note: "Saber que cuento contigo hace que cualquier camino se sienta más ligero." },
+        { text: "Porque disfruto escucharte.", note: "Me importa tu día, tus ideas, tus planes y hasta lo más cotidiano." },
+        { text: "Porque me importa cómo te sientes.", note: "Tu bienestar siempre ocupa un lugar muy importante en mi corazón." },
+        { text: "Porque tu felicidad me importa.", note: "Verte contenta y tranquila es una de las cosas que más deseo." },
+        { text: "Porque quiero verte cumplir tus sueños.", note: "Siempre voy a estar aquí para animarte y celebrar cada paso que des." },
+        { text: "Porque me nace cuidarte.", note: "No es obligación, es algo que sale natural cuando alguien te importa tanto." },
+        { text: "Porque me gusta compartir mi tiempo contigo.", note: "El tiempo a tu lado siempre vale la pena, hagamos lo que hagamos." },
+        { text: "Porque disfruto nuestras conversaciones.", note: "Desde las pláticas profundas hasta las risas sin sentido, todas me encantan." },
+        { text: "Porque me gusta conocerte cada día más.", note: "Siempre hay algo nuevo en ti que me hace quererte todavía más." },
+        { text: "Porque me recuerdas lo bonito de amar.", note: "Contigo entiendo que el amor verdadero se construye con hechos y ternura." },
+        { text: "Porque me haces valorar los pequeños momentos.", note: "Una plática, un paseo o una risa contigo valen más que cualquier plan grande." },
+        { text: "Porque me alegra saber de ti.", note: "Un simple mensaje tuyo puede cambiar por completo mi ánimo." },
+        { text: "Porque me gusta hacerte reír.", note: "Si logro sacarte una sonrisa, ya siento que hice algo bien en el día." },
+        { text: "Porque eres alguien muy importante para mí.", note: "Ocupas un lugar único en mi vida que nadie más podría llenar." }
+      ],
+      "Nuestra historia": [
+        { text: "Por el día en que coincidimos.", note: "Ese momento cambió mi vida de una manera que nunca imaginé." },
+        { text: "Por todo lo que hemos aprendido.", note: "Cada experiencia nos ha enseñado a entendernos y cuidarnos mejor." },
+        { text: "Por nuestros primeros recuerdos.", note: "Me encanta mirar atrás y recordar cómo empezó todo entre nosotros." },
+        { text: "Por las conversaciones que no olvido.", note: "Hay palabras tuyas que sigo guardando en mi mente como un tesoro." },
+        { text: "Por las risas que hemos compartido.", note: "Son esos instantes los que hacen que nuestra historia sea tan nuestra." },
+        { text: "Por cada momento especial.", note: "Cada fecha y cada detalle vivido contigo tiene un valor enorme para mí." },
+        { text: "Por las fotos que guardamos.", note: "Me gusta volver a verlas y recordar exactamente cómo me sentía ese día." },
+        { text: "Por las cosas nuevas que hemos descubierto.", note: "Aprender y vivir cosas nuevas a tu lado siempre es más divertido." },
+        { text: "Por las historias que solo nosotros entendemos.", note: "Nuestros chistes internos y recuerdos son parte de la magia de ser nosotros." },
+        { text: "Por las veces que nos hemos apoyado.", note: "Estar ahí en las buenas y en las difíciles hace más fuerte lo que tenemos." },
+        { text: "Por los días tranquilos.", note: "Esos días sin prisa en los que solo disfrutar tu compañía es suficiente." },
+        { text: "Por los días emocionantes.", note: "Las salidas, las sorpresas y los momentos que nos llenan de alegría." },
+        { text: "Por lo que hemos superado.", note: "Cada reto nos demostró que vale la pena elegirnos y seguir adelante." },
+        { text: "Por lo que seguimos construyendo.", note: "Me ilusiona ver cómo nuestra historia madura y crece con el tiempo." },
+        { text: "Por los recuerdos que aún nos esperan.", note: "Sé que todavía nos faltan muchísimos momentos hermosos por vivir." },
+        { text: "Porque nuestra historia sigue escribiéndose.", note: "Y me hace muy feliz saber que quiero seguir escribiéndola contigo." }
+      ],
+      "Lo que admiro": [
+        { text: "Por tus esfuerzos, incluso cuando cuestan.", note: "Sé que no siempre es fácil, y aun así das lo mejor de ti." },
+        { text: "Por tu deseo de salir adelante.", note: "Esa actitud tuya de no conformarte me llena de orgullo." },
+        { text: "Por tus sueños.", note: "Me encanta escuchar lo que anhelas y ver cómo te brillan los ojos al contarlo." },
+        { text: "Por tus metas.", note: "Admiro tu enfoque y todo lo que trabajas para alcanzar lo que te propones." },
+        { text: "Por tu capacidad de aprender.", note: "Tienes una mente curiosa y una disposición increíble para mejorar." },
+        { text: "Por cómo enfrentas los desafíos.", note: "Incluso cuando algo te preocupa, encuentras la manera de seguir adelante." },
+        { text: "Por tu dedicación.", note: "Cuando te comprometes con algo, le pones el corazón completo." },
+        { text: "Por tu crecimiento.", note: "Ver cuánto has avanzado me confirma lo increíble que eres." },
+        { text: "Por las cosas que te apasionan.", note: "Me encanta verte disfrutar lo que amas y compartir un poquito de eso contigo." },
+        { text: "Por tu manera de ayudar.", note: "Siempre buscas tender la mano cuando alguien lo necesita." },
+        { text: "Por tu empatía.", note: "Sabes ponerte en el lugar de los demás con una sensibilidad admirable." },
+        { text: "Por tu capacidad de escuchar.", note: "Escuchas con atención y con el corazón, no solo por compromiso." },
+        { text: "Por tu creatividad.", note: "Tienes ideas muy bonitas y una forma especial de darle vida a las cosas." },
+        { text: "Por tus ideas.", note: "Me encanta cuando compartes lo que piensas porque siempre aportas algo valioso." },
+        { text: "Por tu determinación.", note: "Cuando decides algo, luchas por lograrlo con mucha constancia." },
+        { text: "Por la mujer en la que te estás convirtiendo.", note: "Cada día admiro más quién eres y todo lo que Dios está formando en ti." }
+      ],
+      "Dios y nosotros": [
+        { text: "Porque agradezco a Dios por conocerte.", note: "Eres una de las bendiciones más bonitas que Él puso en mi camino." },
+        { text: "Porque quiero orar contigo.", note: "Poner nuestra vida y nuestra historia en manos de Dios nos fortalece." },
+        { text: "Porque deseo que Dios guíe nuestra historia.", note: "Con Él al frente, sé que siempre tendremos dirección y paz." },
+        { text: "Porque compartimos la fe.", note: "Es un regalo enorme poder caminar mirando hacia el mismo propósito." },
+        { text: "Porque quiero crecer espiritualmente a tu lado.", note: "Deseo que juntos nos acerquemos cada vez más a Dios." },
+        { text: "Porque me recuerdas la importancia de la paciencia.", note: "El amor verdadero también se trata de esperar, comprender y acompañar." },
+        { text: "Porque quiero aprender a amar como Dios enseña.", note: "Con respeto, humildad, verdad y un cariño que no sea egoísta." },
+        { text: "Porque deseo tratarte con respeto.", note: "Mereces siempre palabras limpias, cuidado y un amor que te honre." },
+        { text: "Porque quiero aprender a escucharte mejor.", note: "Entender tu corazón es una prioridad para mí." },
+        { text: "Porque quiero que podamos perdonarnos.", note: "Equivocarnos pasa, pero elegir el perdón y la humildad sana todo." },
+        { text: "Porque quiero que nuestra relación tenga propósito.", note: "Que lo nuestro no sea pasajero, sino algo que sume y dé fruto." },
+        { text: "Porque deseo celebrar tus bendiciones.", note: "Cada logro tuyo también me llena de alegría y gratitud." },
+        { text: "Porque quiero apoyarte en tus días difíciles.", note: "Cuando te sientas cansada, quiero ser un apoyo y una oración para ti." },
+        { text: "Porque quiero alegrarme por tus logros.", note: "Verte crecer y triunfar siempre será motivo de orgullo para mí." },
+        { text: "Porque deseo que pongamos a Dios primero.", note: "Cuando Él está en el centro, todo lo demás encuentra su lugar." },
+        { text: "Porque quiero construir una relación con amor y fe.", note: "Un amor sano, sincero y guiado por la gracia de Dios." }
+      ],
+      "Nuestros sueños": [
+        { text: "Por los lugares que quiero conocer contigo.", note: "Cualquier destino se vuelve más especial si lo recorremos juntos." },
+        { text: "Por las fotos que todavía tomaremos.", note: "Nos quedan muchísimas sonrisas y momentos por capturar." },
+        { text: "Por las conversaciones que nos faltan.", note: "Aún hay tantas noches de plática y sueños por compartir." },
+        { text: "Por las nuevas experiencias que viviremos.", note: "Me emociona todo lo nuevo que vamos a descubrir lado a lado." },
+        { text: "Por los sueños que quiero escuchar.", note: "Siempre quiero saber qué nuevas metas nacen en tu corazón." },
+        { text: "Por las metas que quiero celebrar contigo.", note: "Quiero aplaudirte en cada etapa importante de tu vida." },
+        { text: "Por los días que todavía no conocemos.", note: "Me da mucha ilusión pensar en todo lo bonito que viene para nosotros." },
+        { text: "Por las sorpresas que quiero prepararte.", note: "Siempre voy a buscar maneras de recordarte cuánto te amo." },
+        { text: "Por las canciones que nos recordarán.", note: "Cada etapa tiene su melodía, y las nuestras siempre me llevan a ti." },
+        { text: "Por los atardeceres que podremos compartir.", note: "Ver caer la tarde contigo es uno de los planes más bonitos que imagino." },
+        { text: "Por los paseos sencillos.", note: "Caminar sin prisa, platicando de todo, es de mis planes favoritos." },
+        { text: "Por las celebraciones futuras.", note: "Cumpleaños, aniversarios y pequeños logros que quiero festejar a tu lado." },
+        { text: "Por los pequeños planes que se vuelven recuerdos.", note: "Lo improvisado contigo casi siempre termina siendo inolvidable." },
+        { text: "Por todo lo que podemos aprender juntos.", note: "Crecer de la mano hace que el camino sea mucho más hermoso." },
+        { text: "Por las nuevas etapas que nos esperan.", note: "Quiero acompañarte y verte brillar en cada capítulo nuevo." },
+        { text: "Por la oportunidad de seguir conociéndonos.", note: "Porque amar también es descubrirse de nuevo cada día." }
+      ]
+    };
+
+    const extraReasons = [
+      { text: "Porque me gusta saber qué te hace feliz.", note: "Conocer tus gustos y verte sonreír por ellos es algo que disfruto muchísimo." },
+      { text: "Porque quiero escuchar tus historias una y otra vez.", note: "Aunque ya me las hayas contado, me encanta ver cómo las disfrutas." },
+      { text: "Porque me interesa lo que piensas.", note: "Tu opinión siempre cuenta y me gusta tomarla en serio." },
+      { text: "Porque quiero celebrar tus pequeños triunfos.", note: "Cada paso hacia adelante merece ser reconocido y festejado." },
+      { text: "Porque me gusta compartir mis planes contigo.", note: "Incluirte en lo que sueño hace que todo cobre más sentido." },
+      { text: "Porque quiero respetar tu espacio.", note: "Amarte bien también significa cuidar tu tranquilidad y tus tiempos." },
+      { text: "Porque quiero que te sientas escuchada.", note: "Siempre que necesites desahogarte, aquí tienes mi atención completa." },
+      { text: "Porque deseo ser alguien en quien puedas confiar.", note: "Quiero que sepas que conmigo tu corazón está seguro." },
+      { text: "Porque quiero hablarte con honestidad.", note: "La verdad dicha con cariño es la base de todo lo bueno." },
+      { text: "Porque quiero reconocer cuando me equivoco.", note: "Amarte más que a mi orgullo es algo que elijo practicar." },
+      { text: "Porque deseo aprender de nuestras diferencias.", note: "No tenemos que pensar igual en todo para caminar en armonía." },
+      { text: "Porque quiero cuidar nuestras conversaciones.", note: "Hablar con calma y respeto siempre nos acerca más." },
+      { text: "Porque me importa tu tranquilidad.", note: "Quiero ser alguien que te sume paz, nunca preocupaciones." },
+      { text: "Porque quiero acompañarte sin apagar tu luz.", note: "Al contrario, deseo verte brillar cada día más." },
+      { text: "Porque quiero que sigas persiguiendo tus sueños.", note: "Nunca dejes de creer en lo capaz que eres; yo creo mucho en ti." },
+      { text: "Porque me gusta descubrir cosas nuevas de ti.", note: "Cada día encuentro una razón más para agradecer por tu vida." }
+    ];
+
+    const reasons = [];
+    Object.entries(reasonGroups).forEach(([category, items]) => {
+      items.forEach(item => reasons.push({ category, text: item.text, note: item.note }));
+    });
+    extraReasons.forEach(item => reasons.push({ category: "Siempre tú", text: item.text, note: item.note }));
+
+    const reasonFilters = document.getElementById("reasonFilters");
+    const reasonsGrid = document.getElementById("reasonsGrid");
+    const reasonModal = document.getElementById("reasonModal");
+    const modalNumber = document.getElementById("modalNumber");
+    const modalReason = document.getElementById("modalReason");
+    const modalExtra = document.getElementById("modalExtra");
+    let activeReasonFilter = "Todas";
+
+    function renderReasonFilters() {
+      const categories = ["Todas", ...new Set(reasons.map(reason => reason.category))];
+      reasonFilters.innerHTML = "";
+
+      categories.forEach(category => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "filter-button" + (category === activeReasonFilter ? " active" : "");
+        button.textContent = category;
+        button.addEventListener("click", () => {
+          activeReasonFilter = category;
+          renderReasonFilters();
+          renderReasons();
+        });
+        reasonFilters.appendChild(button);
+      });
+    }
+
+    function openReason(index) {
+      const reason = reasons[index];
+      modalNumber.textContent = `RAZÓN ${String(index + 1).padStart(3, "0")} DE ${reasons.length}`;
+      modalReason.textContent = reason.text;
+      modalExtra.textContent = reason.note;
+      reasonModal.classList.add("show");
+      document.body.style.overflow = "hidden";
+      createHearts(5);
+    }
+
+    function closeReason() {
+      reasonModal.classList.remove("show");
+      document.body.style.overflow = "";
+    }
+
+    function renderReasons() {
+      reasonsGrid.innerHTML = "";
+
+      reasons.forEach((reason, index) => {
+        if (activeReasonFilter !== "Todas" && reason.category !== activeReasonFilter) return;
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "reason-card";
+
+        const number = document.createElement("span");
+        number.className = "reason-number";
+        number.textContent = `♡ ${String(index + 1).padStart(3, "0")}`;
+
+        const text = document.createElement("span");
+        text.className = "reason-text";
+        text.textContent = reason.text;
+
+        button.append(number, text);
+        button.addEventListener("click", () => openReason(index));
+        reasonsGrid.appendChild(button);
+      });
+    }
+
+    document.getElementById("closeModal").addEventListener("click", closeReason);
+
+    reasonModal.addEventListener("click", event => {
+      if (event.target === reasonModal) closeReason();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeReason();
+    });
+
+    renderReasonFilters();
+    renderReasons();
+
+    // CORAZONES DECORATIVOS
+    function createHearts(amount = 6) {
+      const symbols = ["♡", "♥", "✧"];
+
+      for (let i = 0; i < amount; i++) {
+        const heart = document.createElement("span");
+        heart.className = "floating-heart";
+        heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        heart.style.left = `${15 + Math.random() * 70}%`;
+        heart.style.top = `${48 + Math.random() * 35}%`;
+        heart.style.fontSize = `${14 + Math.random() * 19}px`;
+        heart.style.animationDelay = `${Math.random() * .4}s`;
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 2300);
+      }
+    }
+
+    document.querySelectorAll(".primary-button").forEach(button => {
+      button.addEventListener("click", () => createHearts(4));
+    });
+  </script>
+</body>
+</html>
