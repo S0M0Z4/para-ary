@@ -775,145 +775,73 @@
 
     .letter-stage.opened + .letter-close-hint { display: block; }
 
-    /* RECUERDOS */
+    /* RECUERDOS: VIDEO DE CANCIÓN CON NUESTRAS IMÁGENES */
     .memories-section {
       background: linear-gradient(180deg, #fffaff, #f8f1ff);
     }
 
-    .memory-card {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      gap: 35px;
+    .song-video-card {
+      max-width: 780px;
+      margin: 0 auto;
       background: white;
-      padding: 17px;
-      border-radius: 26px;
+      padding: 20px;
+      border-radius: 28px;
+      border: 1px solid #efe3f7;
       box-shadow: var(--shadow);
-      max-width: 820px;
-      margin: auto;
     }
 
-    .memory-photo-wrap {
+    .song-video-frame {
       position: relative;
-      touch-action: pan-y;
-    }
-
-    .memory-photo {
-      height: 370px;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 20px;
       overflow: hidden;
-      border-radius: 19px;
-      background: linear-gradient(135deg, #e7d8f5, #f7dce9);
-      position: relative;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(233, 168, 197, .28), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(183, 154, 221, .34), transparent 48%),
+        linear-gradient(155deg, #2b1f38, #1e1529);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14);
     }
 
-    .memory-photo img {
+    .song-video-frame video {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      background: transparent;
     }
 
-    .photo-arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 5;
-      width: 38px;
-      height: 38px;
-      border: 1px solid rgba(255, 255, 255, .75);
-      border-radius: 50%;
-      background: rgba(255, 250, 255, .82);
-      backdrop-filter: blur(6px);
-      color: var(--purple);
-      font-size: 1.4rem;
-      line-height: 1;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 4px 14px rgba(73, 54, 94, .18);
-      transition: background .2s, color .2s, transform .2s;
-    }
-
-    .photo-arrow:hover {
-      background: var(--purple);
-      color: white;
-      transform: translateY(-50%) scale(1.06);
-    }
-
-    .photo-arrow.prev { left: 12px; }
-    .photo-arrow.next { right: 12px; }
-
-    .memory-placeholder {
-      height: 100%;
-      display: grid;
-      place-items: center;
-      padding: 30px;
+    .song-video-caption {
+      padding: 22px 12px 8px;
       text-align: center;
-      color: #9477ad;
-      line-height: 1.8;
     }
 
-    .memory-placeholder span {
-      display: block;
-      font-size: 3rem;
-      margin-bottom: 12px;
-    }
-
-    .memory-copy { padding: 20px 25px 20px 5px; }
-
-    .memory-number {
+    .song-video-tag {
+      display: inline-block;
       color: #b08acb;
-      letter-spacing: 2px;
+      letter-spacing: 2.4px;
       font-size: .68rem;
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
+      margin-bottom: 8px;
     }
 
-    .memory-copy h3 {
-      font: 400 2rem/1.25 "Playfair Display", serif;
+    .song-video-caption h3 {
+      font: 400 1.95rem/1.25 "Playfair Display", serif;
       color: var(--deep);
-      margin: 14px 0;
+      margin: 0 0 10px;
     }
 
-    .memory-copy p {
+    .song-video-caption p {
+      max-width: 560px;
+      margin: 0 auto;
       color: #8e7d9a;
-      line-height: 1.9;
-      font-size: .91rem;
+      line-height: 1.85;
+      font-size: .92rem;
     }
 
-    .memory-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-      margin-top: 25px;
-    }
-
-    .memory-dots {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-      flex: 1;
-      min-width: 160px;
-    }
-
-    .memory-dot {
-      width: 6px;
-      height: 6px;
-      border: 0;
-      border-radius: 10px;
-      padding: 0;
-      background: #ddcce9;
-      transition: width .2s, background .2s;
-    }
-
-    .memory-dot.active {
-      width: 18px;
-      background: #a787c4;
-    }
-
-    .photo-tip {
-      margin-top: 23px;
+    .song-video-tip {
+      margin-top: 16px;
       text-align: center;
       color: #a092ad;
       font-size: .76rem;
@@ -1130,13 +1058,9 @@
       .counter-item { padding: 14px 4px; border-radius: 13px; }
       .counter-number { font-size: 1.6rem; }
       .counter-label { font-size: .55rem; letter-spacing: .4px; }
-      .memory-card { grid-template-columns: 1fr; gap: 0; padding: 12px; }
-      .memory-photo { height: 310px; }
-      .photo-arrow { width: 34px; height: 34px; font-size: 1.25rem; }
-      .photo-arrow.prev { left: 10px; }
-      .photo-arrow.next { right: 10px; }
-      .memory-copy { padding: 23px 14px 18px; }
-      .memory-copy h3 { font-size: 1.8rem; }
+      .song-video-card { padding: 14px; border-radius: 22px; }
+      .song-video-frame { border-radius: 15px; }
+      .song-video-caption h3 { font-size: 1.6rem; }
       .reasons-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
       .reason-card { padding: 15px 12px; min-height: 110px; }
       .reason-card .reason-text { font-size: .93rem; }
@@ -1357,40 +1281,36 @@
       </div>
     </section>
 
-    <!-- RECUERDOS POR MES -->
+    <!-- RECUERDOS: VIDEO DE LA CANCIÓN CON NUESTRAS IMÁGENES -->
     <section id="recuerdos" class="section memories-section">
       <div class="container">
         <div class="section-heading">
-          <span class="eyebrow">Mes a mes a tu lado</span>
-          <h2 class="serif">Nuestros recuerdos</h2>
+          <span class="eyebrow">Nuestros recuerdos</span>
+          <h2 class="serif">Una canción escrita para ti</h2>
           <p>
-            Desde abril de 2025 hasta hoy, cada mes contigo ha dejado
-            un pedacito de nuestra historia guardado en el corazón.
+            Cada imagen de este video guarda un pedacito de lo que hemos
+            vivido, acompañado de una canción que escribí pensando en ti.
           </p>
         </div>
 
-        <div class="memory-card">
-          <div class="memory-photo-wrap" id="memoryPhotoWrap">
-            <div class="memory-photo" id="memoryPhoto">
-              <div class="memory-placeholder">
-                <div><span>♡</span> Aquí va nuestra foto</div>
-              </div>
-            </div>
-            <button id="previousMemory" class="photo-arrow prev" type="button" aria-label="Mes anterior">‹</button>
-            <button id="nextMemory" class="photo-arrow next" type="button" aria-label="Siguiente mes">›</button>
+        <div class="song-video-card">
+          <div class="song-video-frame">
+            <video id="songVideo" controls preload="metadata" playsinline>
+              <source src="video/cancion-ary.mp4" type="video/mp4">
+              Tu navegador no puede reproducir este video.
+            </video>
           </div>
-          <div class="memory-copy">
-            <span id="memoryNumber" class="memory-number">ABRIL 2025 · 01 / 20</span>
-            <h3 id="memoryTitle">Nuestro comienzo</h3>
-            <p id="memoryDescription">
-              El mes en el que empezamos a escribir oficialmente nuestra historia juntos.
+
+          <div class="song-video-caption">
+            <span class="song-video-tag">NUESTRA HISTORIA EN VIDEO · DESDE EL 09 · 04 · 2025</span>
+            <h3>Lo que siento por ti</h3>
+            <p>
+              Hecho con mucho cariño para ti, Ary, juntando nuestros
+              recuerdos con palabras y música que nacieron de mi corazón.
             </p>
-            <div class="memory-controls">
-              <div id="memoryDots" class="memory-dots"></div>
-            </div>
           </div>
         </div>
-        <p class="photo-tip">Desliza la foto o toca las flechas · Imágenes en <strong>images/1.jpg</strong>, <strong>images/2.jpg</strong> y <strong>images/3.jpg</strong>.</p>
+        <p class="song-video-tip">Coloca tu video en <strong>video/cancion-ary.mp4</strong> (o cambia la ruta en el código).</p>
       </div>
     </section>
 
@@ -1507,11 +1427,12 @@
       }
     })();
 
-    // MÚSICA
+    // MÚSICA DE FONDO Y COORDINACIÓN CON EL VIDEO
     const music = document.getElementById("backgroundMusic");
     const musicToggle = document.getElementById("musicToggle");
     const enterGiftButton = document.getElementById("enterGift");
     const welcomeScreen = document.getElementById("welcomeScreen");
+    const songVideo = document.getElementById("songVideo");
 
     function updateMusicButton() {
       musicToggle.textContent = music.paused ? "♫ Escuchar música" : "Ⅱ Pausar música";
@@ -1538,6 +1459,15 @@
 
     music.addEventListener("play", updateMusicButton);
     music.addEventListener("pause", updateMusicButton);
+
+    if (songVideo) {
+      songVideo.addEventListener("play", () => {
+        if (!music.paused) {
+          music.pause();
+          updateMusicButton();
+        }
+      });
+    }
 
     enterGiftButton.addEventListener("click", async () => {
       window.scrollTo(0, 0);
@@ -1596,230 +1526,6 @@
       letterInstruction.textContent = "Toca el sobre para abrir tu carta, mi amor. ♡";
       letterStage.scrollIntoView({ behavior: "smooth", block: "center" });
     });
-
-    // CARRUSEL DE RECUERDOS POR MES (ABRIL 2025 - NOVIEMBRE 2026)
-    // Rutas apuntando a images/1.jpg, images/2.jpg y images/3.jpg
-    const memories = [
-      {
-        month: "Abril 2025",
-        title: "Nuestro comienzo",
-        description: "El 9 de abril empezó oficialmente nuestra historia, y desde ese día mi vida se volvió mucho más bonita contigo.",
-        image: "images/1.jpg",
-        alt: "Recuerdo 1 de abril 2025"
-      },
-      {
-        month: "Mayo 2025",
-        title: "Nuestro primer mes",
-        description: "Las primeras salidas, las primeras risas de novios y la ilusión de empezar a construir recuerdos juntos.",
-        image: "images/2.jpg",
-        alt: "Recuerdo 2 de mayo 2025"
-      },
-      {
-        month: "Junio 2025",
-        title: "Conociéndonos más",
-        description: "Cada plática y cada detalle me confirmaban lo especial que eres y lo feliz que me hace tenerte en mi vida.",
-        image: "images/3.jpg",
-        alt: "Recuerdo 3 de junio 2025"
-      },
-      {
-        month: "Julio 2025",
-        title: "Risas que se quedan",
-        description: "Esos momentos sencillos que se quedaron guardados en mi memoria porque contigo todo se disfruta el doble.",
-        image: "",
-        alt: "Recuerdo de julio 2025"
-      },
-      {
-        month: "Agosto 2025",
-        title: "Momentos sencillos",
-        description: "Descubriendo que no hace falta un gran plan cuando la mejor parte del día es simplemente estar contigo.",
-        image: "",
-        alt: "Recuerdo de agosto 2025"
-      },
-      {
-        month: "Septiembre 2025",
-        title: "Caminando juntos",
-        description: "Un mes más aprendiendo a cuidarnos, escucharnos y agradecerle a Dios por permitirnos coincidir.",
-        image: "",
-        alt: "Recuerdo de septiembre 2025"
-      },
-      {
-        month: "Octubre 2025",
-        title: "Detalles que enamoran",
-        description: "Cada gesto, cada abrazo y cada sonrisa tuya hicieron que este mes fuera inolvidable para mí.",
-        image: "",
-        alt: "Recuerdo de octubre 2025"
-      },
-      {
-        month: "Noviembre 2025",
-        title: "Agradecido por ti",
-        description: "Mirando todo lo que ya habíamos vivido y sintiendo el corazón lleno de gratitud por caminar a tu lado.",
-        image: "",
-        alt: "Recuerdo de noviembre 2025"
-      },
-      {
-        month: "Diciembre 2025",
-        title: "Nuestra primera Navidad",
-        description: "Cerrando nuestro primer año juntos con momentos bonitos, cariño y muchas ganas de todo lo que venía.",
-        image: "",
-        alt: "Recuerdo de diciembre 2025"
-      },
-      {
-        month: "Enero 2026",
-        title: "Un nuevo año contigo",
-        description: "Empezar el año sabiendo que te tenía a mi lado fue una de las bendiciones más bonitas.",
-        image: "",
-        alt: "Recuerdo de enero 2026"
-      },
-      {
-        month: "Febrero 2026",
-        title: "Mes del amor",
-        description: "Celebrando lo nuestro y recordándote que te elijo no solo en fechas especiales, sino todos los días.",
-        image: "",
-        alt: "Recuerdo de febrero 2026"
-      },
-      {
-        month: "Marzo 2026",
-        title: "Creciendo juntos",
-        description: "A casi un año de haber empezado, viendo cuánto hemos aprendido y lo fuerte que se ha vuelto nuestro cariño.",
-        image: "",
-        alt: "Recuerdo de marzo 2026"
-      },
-      {
-        month: "Abril 2026",
-        title: "Nuestro primer año",
-        description: "Doce meses juntos llenos de aprendizajes, risas, oraciones y la certeza de cuánto te amo, Ary.",
-        image: "",
-        alt: "Recuerdo de abril 2026"
-      },
-      {
-        month: "Mayo 2026",
-        title: "Nuevos recuerdos",
-        description: "Iniciando nuestro segundo año juntos con la misma ilusión y con un amor todavía más consciente.",
-        image: "",
-        alt: "Recuerdo de mayo 2026"
-      },
-      {
-        month: "Junio 2026",
-        title: "Tu compañía",
-        description: "Confirmando una vez más que mi lugar favorito sigue siendo donde estés tú.",
-        image: "",
-        alt: "Recuerdo de junio 2026"
-      },
-      {
-        month: "Julio 2026",
-        title: "Días bonitos",
-        description: "Guardando cada foto, cada plática y cada instante bonito que compartimos este mes.",
-        image: "",
-        alt: "Recuerdo de julio 2026"
-      },
-      {
-        month: "Agosto 2026",
-        title: "Eligiéndonos cada día",
-        description: "Porque amar es decidir cuidar lo que tenemos, incluso en los días ocupados o cansados.",
-        image: "",
-        alt: "Recuerdo de agosto 2026"
-      },
-      {
-        month: "Septiembre 2026",
-        title: "Nuestra historia",
-        description: "Sumando páginas nuevas a una historia que cada día valoro y agradezco más.",
-        image: "",
-        alt: "Recuerdo de septiembre 2026"
-      },
-      {
-        month: "Octubre 2026",
-        title: "Más motivos para amarte",
-        description: "Siempre encuentro nuevas razones para admirarte, cuidarte y sonreír cuando pienso en ti.",
-        image: "",
-        alt: "Recuerdo de octubre 2026"
-      },
-      {
-        month: "Noviembre 2026",
-        title: "Nuestro mes más reciente",
-        description: "Un mes más juntos antes de celebrar el siguiente, listos para seguir escribiendo todo lo que Dios tiene para nosotros.",
-        image: "",
-        alt: "Recuerdo de noviembre 2026"
-      }
-    ];
-
-    let memoryIndex = 0;
-    const memoryPhoto = document.getElementById("memoryPhoto");
-    const memoryPhotoWrap = document.getElementById("memoryPhotoWrap");
-    const memoryTitle = document.getElementById("memoryTitle");
-    const memoryDescription = document.getElementById("memoryDescription");
-    const memoryNumber = document.getElementById("memoryNumber");
-    const memoryDots = document.getElementById("memoryDots");
-
-    function renderMemory() {
-      const memory = memories[memoryIndex];
-      memoryTitle.textContent = memory.title;
-      memoryDescription.textContent = memory.description;
-      memoryNumber.textContent = `${memory.month.toUpperCase()} · ${String(memoryIndex + 1).padStart(2, "0")} / ${memories.length}`;
-
-      memoryPhoto.innerHTML = "";
-
-      if (memory.image) {
-        const img = document.createElement("img");
-        img.src = memory.image;
-        img.alt = memory.alt;
-        img.loading = "lazy";
-        img.onerror = () => {
-          memoryPhoto.innerHTML = `<div class="memory-placeholder"><div><span>♡</span>No se pudo cargar <strong>${memory.image}</strong>. Verifica su nombre y extensión.</div></div>`;
-        };
-        memoryPhoto.appendChild(img);
-      } else {
-        memoryPhoto.innerHTML = `<div class="memory-placeholder"><div><span>♡</span>Agrega aquí nuestra foto de:<br><strong>${memory.month}</strong></div></div>`;
-      }
-
-      memoryDots.innerHTML = "";
-      memories.forEach((item, index) => {
-        const dot = document.createElement("button");
-        dot.type = "button";
-        dot.className = "memory-dot" + (index === memoryIndex ? " active" : "");
-        dot.setAttribute("aria-label", `Ver recuerdo de ${item.month}`);
-        dot.title = item.month;
-        dot.addEventListener("click", () => {
-          memoryIndex = index;
-          renderMemory();
-        });
-        memoryDots.appendChild(dot);
-      });
-    }
-
-    document.getElementById("previousMemory").addEventListener("click", () => {
-      memoryIndex = (memoryIndex - 1 + memories.length) % memories.length;
-      renderMemory();
-    });
-
-    document.getElementById("nextMemory").addEventListener("click", () => {
-      memoryIndex = (memoryIndex + 1) % memories.length;
-      renderMemory();
-    });
-
-    // DESLIZAR FOTOS CON EL DEDO (SWIPE EN TELÉFONO)
-    let touchStartX = 0;
-    let touchStartY = 0;
-
-    memoryPhotoWrap.addEventListener("touchstart", event => {
-      touchStartX = event.changedTouches[0].screenX;
-      touchStartY = event.changedTouches[0].screenY;
-    }, { passive: true });
-
-    memoryPhotoWrap.addEventListener("touchend", event => {
-      const diffX = event.changedTouches[0].screenX - touchStartX;
-      const diffY = event.changedTouches[0].screenY - touchStartY;
-
-      if (Math.abs(diffX) > 40 && Math.abs(diffX) > Math.abs(diffY)) {
-        if (diffX < 0) {
-          memoryIndex = (memoryIndex + 1) % memories.length;
-        } else {
-          memoryIndex = (memoryIndex - 1 + memories.length) % memories.length;
-        }
-        renderMemory();
-      }
-    }, { passive: true });
-
-    renderMemory();
 
     // RAZONES CON TEXTO EXTRA
     const reasonGroups = {
