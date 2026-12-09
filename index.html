@@ -1390,7 +1390,7 @@
             </div>
           </div>
         </div>
-        <p class="photo-tip">Desliza la foto o toca las flechas · Agrega una foto por cada mes en el código.</p>
+        <p class="photo-tip">Desliza la foto o toca las flechas · Imágenes 1.jpg, 2.jpg y 3.jpg listas para cargar.</p>
       </div>
     </section>
 
@@ -1598,27 +1598,28 @@
     });
 
     // CARRUSEL DE RECUERDOS POR MES (ABRIL 2025 - NOVIEMBRE 2026)
+    // Coloca tus archivos 1.jpg, 2.jpg y 3.jpg en la misma carpeta que este HTML (cambia a .png/.webp si así se llaman)
     const memories = [
       {
         month: "Abril 2025",
         title: "Nuestro comienzo",
         description: "El 9 de abril empezó oficialmente nuestra historia, y desde ese día mi vida se volvió mucho más bonita contigo.",
-        image: "",
-        alt: "Recuerdo de abril 2025"
+        image: "1.jpg",
+        alt: "Recuerdo 1 de abril 2025"
       },
       {
         month: "Mayo 2025",
         title: "Nuestro primer mes",
         description: "Las primeras salidas, las primeras risas de novios y la ilusión de empezar a construir recuerdos juntos.",
-        image: "",
-        alt: "Recuerdo de mayo 2025"
+        image: "2.jpg",
+        alt: "Recuerdo 2 de mayo 2025"
       },
       {
         month: "Junio 2025",
         title: "Conociéndonos más",
         description: "Cada plática y cada detalle me confirmaban lo especial que eres y lo feliz que me hace tenerte en mi vida.",
-        image: "",
-        alt: "Recuerdo de junio 2025"
+        image: "3.jpg",
+        alt: "Recuerdo 3 de junio 2025"
       },
       {
         month: "Julio 2025",
@@ -1763,7 +1764,7 @@
         img.alt = memory.alt;
         img.loading = "lazy";
         img.onerror = () => {
-          memoryPhoto.innerHTML = '<div class="memory-placeholder"><div><span>♡</span>No se pudo cargar esta foto. Revisa la ruta de la imagen.</div></div>';
+          memoryPhoto.innerHTML = `<div class="memory-placeholder"><div><span>♡</span>No se pudo cargar <strong>${memory.image}</strong>. Verifica su nombre y extensión.</div></div>`;
         };
         memoryPhoto.appendChild(img);
       } else {
